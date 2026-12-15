@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alejandro@carballo:~$ portfolio</title>
+<style>
+:root{
+  --bg:#0d0f12; --panel:#13161b; --ink:#e6e9ee; --soft:#8a929e; --line:#252a33;
+  --accent:#6ee7a0; --accent-2:#ffd479; --error:#ff7a8a;
+  --mono:ui-monospace,"JetBrains Mono","SF Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.7;background-image:radial-gradient(ellipse at 50% -10%,#16202a 0%,transparent 60%)}
+a{color:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.term{border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 30px 80px -40px #000;overflow:hidden;margin:32px 0}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0f1216}
+.dot{width:11px;height:11px;border-radius:50%;background:#3a4049}
+.dot.g{background:#2f6d47}.dot.y{background:#7a6220}
+.term-title{margin-left:8px;color:var(--soft);font-size:12px}
+.term-body{padding:18px 20px}
+.prompt{color:var(--accent)}
+.prompt b{color:var(--accent-2);font-weight:600}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none;opacity:1}}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:20px 0 8px;font-weight:600}
+h1 span{color:var(--accent)}
+.sub{color:var(--soft);margin:0 0 18px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;height:52px;font-size:13px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+nav a::before{content:"--";margin-right:4px;color:var(--line)}
+.tools{margin-left:auto;display:flex;gap:8px}
+button{font:inherit;background:transparent;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{color:var(--ink);border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding:44px 0;border-bottom:1px dashed var(--line)}
+.cmd{color:var(--soft)}
+.cmd::before{content:"$ ";color:var(--accent)}
+h2{font-size:16px;font-weight:600;margin:0 0 16px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--soft);font-weight:400;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:9px 10px 9px 0;vertical-align:top;border-bottom:1px solid #1a1e25}
+td a{text-decoration:none}
+td a:hover{text-decoration:underline}
+.muted{color:var(--soft)}
+.tag{color:var(--accent-2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+dl{margin:0}
+dt{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+dd{margin:2px 0 14px;color:var(--soft)}
+.projects{display:grid;gap:14px}
+.project{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#101318}
+.project:hover{border-color:var(--accent)}
+.project h3{margin:0 0 6px;font-size:15px}
+.project h3 span{color:var(--soft);font-weight:400;font-size:12.5px}
+.project p{margin:0 0 10px;color:var(--soft);font-size:13.5px}
+.project .links a{margin-right:14px;font-size:13px}
+.stack{color:var(--soft);font-size:12.5px}
+footer{padding:28px 0 60px;color:var(--soft);font-size:12.5px}
+@media (max-width:760px){.two{grid-template-columns:1fr}nav .wrap{overflow-x:auto}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="#inicio">inicio</a>
+    <a href="#proyectos" data-es="proyectos" data-en="projects">proyectos</a>
+    <a href="#stack" data-es="stack" data-en="stack">stack</a>
+    <a href="#contacto" data-es="contacto" data-en="contact">contacto</a>
+    <div class="tools">
+      <button id="langBtn" type="button">es/en</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="inicio">
+  <div class="term">
+    <div class="term-bar"><span class="dot"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">alejandro@carballo — zsh</span></div>
+    <div class="term-body">
+      <div class="prompt"><b>alejandro@carballo</b>:~$ whoami</div>
+      <h1>Alejandro <span>Carballo</span></h1>
+      <p class="sub" data-es="Desarrollador full-stack — TypeScript, Java y Go." data-en="Full-stack developer — TypeScript, Java and Go.">Desarrollador full-stack — TypeScript, Java y Go.</p>
+      <div class="prompt"><b>alejandro@carballo</b>:~$ cat about.txt</div>
+      <p data-es="Construyo aplicaciones web de punta a punta: interfaces en React, APIs en NestJS y Spring Boot, y bases de datos relacionales. Me gusta entender el problema completo antes de escribir la primera línea y dejar proyectos que se pueden levantar, probar y desplegar." data-en="I build web applications end to end: React interfaces, NestJS and Spring Boot APIs, and relational databases. I like to understand the whole problem before writing the first line and to leave projects that can be started, tested and deployed.">Construyo aplicaciones web de punta a punta: interfaces en React, APIs en NestJS y Spring Boot, y bases de datos relacionales. Me gusta entender el problema completo antes de escribir la primera línea y dejar proyectos que se pueden levantar, probar y desplegar.</p>
+      <div class="prompt"><b>alejandro@carballo</b>:~$ <span class="cursor"></span></div>
+    </div>
+  </div>
+
+  <section id="proyectos">
+    <div class="cmd">ls -la proyectos/</div>
+    <h2 data-es="Proyectos" data-en="Projects">Proyectos</h2>
+    <div class="projects">
+      <article class="project">
+        <h3>barbershop <span>· full-stack · desplegado</span></h3>
+        <p data-es="Gestión de turnos para una barbería: clientes, barberos, servicios y agenda, con panel interno y API propia." data-en="Appointment management for a barbershop: customers, barbers, services and agenda, with an internal panel and its own API.">Gestión de turnos para una barbería: clientes, barberos, servicios y agenda, con panel interno y API propia.</p>
+        <div class="stack">React 19 · NestJS · PostgreSQL · TanStack Query</div>
+        <div class="links"><a href="https://frontend-barbershop-bucd.onrender.com" target="_blank" rel="noopener" data-es="abrir app ↗" data-en="open app ↗">abrir app ↗</a><a href="https://github.com/go-carballo/frontend-barbershop" target="_blank" rel="noopener">frontend ↗</a><a href="https://github.com/go-carballo/backend-barbershop" target="_blank" rel="noopener">backend ↗</a></div>
+      </article>
+      <article class="project">
+        <h3>catering <span>· full-stack · desplegado</span></h3>
+        <p data-es="Sistema de gestión para un servicio de catering: pedidos, menús y organización del trabajo diario." data-en="Management system for a catering service: orders, menus and the organisation of daily work.">Sistema de gestión para un servicio de catering: pedidos, menús y organización del trabajo diario.</p>
+        <div class="stack">TypeScript · API · Frontend</div>
+        <div class="links"><a href="https://catering-frontend-two.vercel.app" target="_blank" rel="noopener" data-es="abrir app ↗" data-en="open app ↗">abrir app ↗</a><a href="https://github.com/go-carballo/catering-frontend" target="_blank" rel="noopener">frontend ↗</a><a href="https://github.com/go-carballo/catering-api" target="_blank" rel="noopener">api ↗</a></div>
+      </article>
+      <article class="project">
+        <h3>node-redis-app <span>· backend · datos</span></h3>
+        <p data-es="API en Node.js y Express que demuestra Redis como base en memoria: estructuras de datos, patrones de comunicación y persistencia." data-en="Node.js and Express API that demonstrates Redis as an in-memory store: data structures, communication patterns and persistence.">API en Node.js y Express que demuestra Redis como base en memoria: estructuras de datos, patrones de comunicación y persistencia.</p>
+        <div class="stack">Node.js · Express · Redis</div>
+        <div class="links"><a href="https://github.com/go-carballo/node-redis-app" target="_blank" rel="noopener">repo ↗</a></div>
+      </article>
+      <article class="project">
+        <h3>cli-interactive <span>· herramienta · go</span></h3>
+        <p data-es="CLI interactiva tipo Perplexity, escrita en Go, para hacer preguntas y recibir respuestas desde la terminal." data-en="Interactive Perplexity-style CLI written in Go, to ask questions and get answers from the terminal.">CLI interactiva tipo Perplexity, escrita en Go, para hacer preguntas y recibir respuestas desde la terminal.</p>
+        <div class="stack">Go</div>
+        <div class="links"><a href="https://github.com/go-carballo/cli-interactive" target="_blank" rel="noopener">repo ↗</a></div>
+      </article>
+    </div>
+    <table style="margin-top:22px">
+      <tr><th data-es="otros repos" data-en="other repos">otros repos</th><th data-es="qué es" data-en="what it is">qué es</th><th data-es="lenguaje" data-en="language">lenguaje</th></tr>
+      <tr><td><a href="https://github.com/go-carballo/20-projects-springboot" target="_blank" rel="noopener">20-projects-springboot</a></td><td class="muted" data-es="Serie progresiva de 20 proyectos Spring Boot" data-en="Progressive series of 20 Spring Boot projects">Serie progresiva de 20 proyectos Spring Boot</td><td class="tag">Java</td></tr>
+      <tr><td><a href="https://github.com/go-carballo/item-comparations" target="_blank" rel="noopener">item-comparations</a></td><td class="muted" data-es="API Java para gestionar y comparar productos" data-en="Java API to manage and compare products">API Java para gestionar y comparar productos</td><td class="tag">Java</td></tr>
+      <tr><td><a href="https://github.com/go-carballo/entidad-bancaria" target="_blank" rel="noopener">entidad-bancaria</a></td><td class="muted" data-es="Modelado de una entidad bancaria en Java" data-en="Banking entity modelling in Java">Modelado de una entidad bancaria en Java</td><td class="tag">Java</td></tr>
+    </table>
+  </section>
+
+  <section id="stack">
+    <div class="cmd">cat stack.yml</div>
+    <h2>stack</h2>
+    <div class="two">
+      <dl>
+        <dt>frontend</dt><dd>React 19 · TypeScript · Vite · TanStack Query</dd>
+        <dt>backend</dt><dd>NestJS · Node.js · Express · Java · Spring Boot · Go</dd>
+      </dl>
+      <dl>
+        <dt data-es="datos" data-en="data">datos</dt><dd>PostgreSQL · Redis · TypeORM · SQL</dd>
+        <dt data-es="infraestructura" data-en="infrastructure">infraestructura</dt><dd>Render · Vercel · Git · GitHub</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto" style="border-bottom:0">
+    <div class="cmd">echo $CONTACTO</div>
+    <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
+    <p><a href="https://github.com/go-carballo" target="_blank" rel="noopener">github.com/go-carballo ↗</a></p>
+    <p class="muted" data-es="Todo el código está en GitHub; las apps desplegadas se abren desde proyectos." data-en="All the code is on GitHub; the deployed apps open from projects.">Todo el código está en GitHub; las apps desplegadas se abren desde proyectos.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  © 2026 Alejandro Carballo · <span data-es="sin framework, sin build" data-en="no framework, no build">sin framework, sin build</span>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement, lang='es';
+  try{ lang=localStorage.getItem('lang')||(/^en/i.test(navigator.language||'')?'en':'es'); }catch(e){}
+  function apply(l){
+    d.lang=l;
+    document.querySelectorAll('[data-es]').forEach(function(el){
+      var v=el.getAttribute('data-'+l); if(v!=null) el.textContent=v;
+    });
+    document.getElementById('langBtn').textContent=l==='es'?'es/en':'en/es';
+  }
+  apply(lang);
+  document.getElementById('langBtn').addEventListener('click',function(){
+    lang=lang==='es'?'en':'es'; apply(lang);
+    try{localStorage.setItem('lang',lang)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

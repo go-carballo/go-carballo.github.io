@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alejandro Carballo — Bento</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#fffdf8; --ink:#15130e; --soft:#66604f; --line:#e4dfd2;
+  --t1:#ffd9c7; --t2:#cfe7ff; --t3:#d9f2d0; --t4:#f1dcff; --t5:#fff0b8;
+  --accent:#ff5c2b; --radius:26px;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#12110e; --surface:#1b1a16; --ink:#f4f1e8; --soft:#a9a390; --line:#2e2c26;
+  --t1:#3a2620; --t2:#1f2f3f; --t3:#1f3425; --t4:#332141; --t5:#3a3318;
+  --accent:#ff7a4d; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:12px;padding:26px 0}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:18px}
+.brand span{display:inline-block;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;text-align:center;line-height:30px;font-size:12px;vertical-align:middle;margin-right:8px}
+header .tools{margin-left:auto;display:flex;gap:8px}
+button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding-bottom:40px}
+.tile{border-radius:var(--radius);padding:26px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero{grid-column:span 8;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+.hero h1{font-size:clamp(36px,5.2vw,62px);line-height:.98;letter-spacing:-.045em;margin:14px 0 0;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{max-width:480px;color:var(--soft);margin:16px 0 0;font-size:16.5px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:11px 18px}
+.btn-p{background:var(--ink);color:var(--bg)}
+.btn-g{border:1px solid var(--line)}
+.stat{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:160px}
+.stat b{font-size:44px;letter-spacing:-.05em;line-height:1}
+.stat span{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.t-hero-1{background:var(--t1)}
+.t-hero-2{background:var(--t2)}
+.proj{grid-column:span 4;display:flex;flex-direction:column;min-height:230px}
+.proj .kind{font:600 11px var(--mono);color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.proj h3{font-size:22px;letter-spacing:-.03em;margin:10px 0 8px}
+.proj p{color:var(--soft);font-size:14px;margin:0}
+.proj .foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.proj .foot a{font-size:13px;font-weight:700;text-decoration:none;color:var(--accent)}
+.proj .foot a:hover{text-decoration:underline}
+.t-proj-1{background:var(--t3)}
+.t-proj-2{background:var(--t2)}
+.t-proj-3{background:var(--t4)}
+.skill{grid-column:span 3;min-height:150px}
+.skill h3{margin:0 0 14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.skill ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.skill li{font:600 12.5px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.contact{grid-column:span 12;background:var(--t5);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;min-height:140px}
+.contact h2{margin:0;font-size:clamp(24px,3vw,36px);letter-spacing:-.04em}
+.contact p{margin:6px 0 0;color:var(--soft);font-size:14.5px}
+footer{padding:10px 0 50px;font-size:12.5px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:980px){
+  .hero{grid-column:span 12}
+  .stat{grid-column:span 4}
+  .proj{grid-column:span 6}
+  .skill{grid-column:span 6}
+}
+@media (max-width:620px){
+  .stat{grid-column:span 6}
+  .proj,.skill{grid-column:span 12}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="wrap">
+<header>
+  <div class="brand"><span>AC</span>Alejandro Carballo</div>
+  <div class="tools">
+    <button id="langBtn" type="button">ES / EN</button>
+    <button id="themeBtn" type="button">◐</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="tile hero">
+    <div>
+      <span class="eyebrow" data-es="Desarrollador full-stack" data-en="Full-stack developer">Desarrollador full-stack</span>
+      <h1><em>Alejandro</em><br>Carballo</h1>
+      <p class="lede" data-es="Aplicaciones web completas: React en el frente, NestJS y Spring Boot detrás, PostgreSQL abajo." data-en="Complete web applications: React up front, NestJS and Spring Boot behind, PostgreSQL underneath.">Aplicaciones web completas: React en el frente, NestJS y Spring Boot detrás, PostgreSQL abajo.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-p" href="#proyectos" data-es="Ver proyectos" data-en="See projects">Ver proyectos</a>
+      <a class="btn btn-g" href="https://github.com/go-carballo" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+
+  <div class="tile stat t-hero-1"><b>21</b><span data-es="repos públicos" data-en="public repos">repos públicos</span></div>
+  <div class="tile stat t-hero-2"><b>5</b><span data-es="lenguajes" data-en="languages">lenguajes</span></div>
+  <div class="tile stat t-hero-1"><b>3</b><span data-es="apps online" data-en="live apps">apps online</span></div>
+
+  <section class="tile proj t-proj-1" id="proyectos">
+    <span class="kind" data-es="full-stack · desplegado" data-en="full-stack · live">full-stack · desplegado</span>
+    <h3>BarberShop</h3>
+    <p data-es="Gestión de turnos para una barbería: clientes, barberos, servicios y agenda, con panel interno y API propia." data-en="Appointment management for a barbershop: customers, barbers, services and agenda, with an internal panel and its own API.">Gestión de turnos para una barbería: clientes, barberos, servicios y agenda, con panel interno y API propia.</p>
+    <div class="foot">
+      <span class="kind">React · NestJS · PostgreSQL</span>
+      <a href="https://frontend-barbershop-bucd.onrender.com" target="_blank" rel="noopener" data-es="Ver app ↗" data-en="Open app ↗">Ver app ↗</a>
+    </div>
+  </section>
+
+  <section class="tile proj t-proj-2">
+    <span class="kind" data-es="full-stack · desplegado" data-en="full-stack · live">full-stack · desplegado</span>
+    <h3>Catering App</h3>
+    <p data-es="Sistema de gestión para un servicio de catering: pedidos, menús y organización del trabajo diario." data-en="Management system for a catering service: orders, menus and the organisation of daily work.">Sistema de gestión para un servicio de catering: pedidos, menús y organización del trabajo diario.</p>
+    <div class="foot">
+      <span class="kind">TypeScript · API · Frontend</span>
+      <a href="https://catering-frontend-two.vercel.app" target="_blank" rel="noopener" data-es="Ver app ↗" data-en="Open app ↗">Ver app ↗</a>
+    </div>
+  </section>
+
+  <section class="tile proj t-proj-3">
+    <span class="kind" data-es="backend · datos" data-en="backend · data">backend · datos</span>
+    <h3>node-redis-app</h3>
+    <p data-es="API Node.js y Express que demuestra Redis como base en memoria: estructuras de datos, patrones de comunicación y persistencia." data-en="Node.js and Express API that demonstrates Redis as an in-memory store: data structures, communication patterns and persistence.">API Node.js y Express que demuestra Redis como base en memoria: estructuras de datos, patrones de comunicación y persistencia.</p>
+    <div class="foot">
+      <span class="kind">Node.js · Express · Redis</span>
+      <a href="https://github.com/go-carballo/node-redis-app" target="_blank" rel="noopener" data-es="Ver repo ↗" data-en="View repo ↗">Ver repo ↗</a>
+    </div>
+  </section>
+
+  <section class="tile skill">
+    <h3>Frontend</h3>
+    <ul><li>React 19</li><li>TypeScript</li><li>Vite</li><li>TanStack Query</li></ul>
+  </section>
+  <section class="tile skill">
+    <h3>Backend</h3>
+    <ul><li>NestJS</li><li>Node.js</li><li>Java 17</li><li>Spring Boot</li><li>Go</li></ul>
+  </section>
+  <section class="tile skill">
+    <h3 data-es="Datos" data-en="Data">Datos</h3>
+    <ul><li>PostgreSQL</li><li>Redis</li><li>TypeORM</li></ul>
+  </section>
+  <section class="tile skill">
+    <h3 data-es="Otros repos" data-en="Other repos">Otros repos</h3>
+    <ul>
+      <li><a href="https://github.com/go-carballo/20-projects-springboot" target="_blank" rel="noopener">20-projects-springboot</a></li>
+      <li><a href="https://github.com/go-carballo/item-comparations" target="_blank" rel="noopener">item-comparations</a></li>
+      <li><a href="https://github.com/go-carballo/cli-interactive" target="_blank" rel="noopener">cli-interactive</a></li>
+    </ul>
+  </section>
+
+  <section class="tile contact" id="contacto">
+    <div>
+      <h2 data-es="¿Hablamos?" data-en="Shall we talk?">¿Hablamos?</h2>
+      <p data-es="Todo el código está en GitHub. Los proyectos desplegados se abren desde las tarjetas de arriba." data-en="All the code is on GitHub. The deployed projects open from the cards above.">Todo el código está en GitHub. Los proyectos desplegados se abren desde las tarjetas de arriba.</p>
+    </div>
+    <a class="btn btn-p" href="https://github.com/go-carballo" target="_blank" rel="noopener">github.com/go-carballo ↗</a>
+  </section>
+</main>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  <span>© 2026 Alejandro Carballo</span>
+  <span data-es="Pienso, luego pienso." data-en="Pienso, luego pienso.">Pienso, luego pienso.</span>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement, lang='es', theme='light';
+  try{ lang=localStorage.getItem('lang')||(/^en/i.test(navigator.language||'')?'en':'es');
+       theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }catch(e){}
+  function apply(l){
+    d.lang=l;
+    document.querySelectorAll('[data-es]').forEach(function(el){
+      var v=el.getAttribute('data-'+l); if(v!=null) el.textContent=v;
+    });
+    document.getElementById('langBtn').textContent=l==='es'?'ES / EN':'EN / ES';
+  }
+  function themeApply(t){ d.setAttribute('data-theme',t); }
+  apply(lang); themeApply(theme);
+  document.getElementById('langBtn').addEventListener('click',function(){ lang=lang==='es'?'en':'es'; apply(lang); try{localStorage.setItem('lang',lang)}catch(e){} });
+  document.getElementById('themeBtn').addEventListener('click',function(){ theme=theme==='dark'?'light':'dark'; themeApply(theme); try{localStorage.setItem('theme',theme)}catch(e){} });
+})();
+</script>
+</body>
+</html>

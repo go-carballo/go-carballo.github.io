@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alejandro Carballo · Backend Developer</title>
+  <meta name="description" content="Backend Developer con 17 años de experiencia en Java, Spring Boot, Go y TypeScript. APIs REST y GraphQL, sistemas distribuidos y datos. Córdoba, Argentina." />
+  <meta name="author" content="Alejandro Carballo" />
+  <link rel="canonical" href="https://go-carballo.github.io/proyecto.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://go-carballo.github.io/" />
+  <meta property="og:title" content="Alejandro Carballo · Backend Developer" />
+  <meta property="og:description" content="Java, Spring Boot, Go y TypeScript. Sistemas distribuidos, APIs y datos." />
+  <meta property="og:image" content="https://go-carballo.github.io/assets/img/profile.jpg" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0a12" media="(prefers-color-scheme: dark)" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Aplica tema e idioma antes de pintar, para evitar parpadeos -->
+  <script>
+    (function () {
+      var d = document.documentElement, s = {};
+      try { s.t = localStorage.getItem("theme"); s.l = localStorage.getItem("lang"); } catch (e) {}
+      var u = new URLSearchParams(location.search), qt = u.get("theme");
+      var t = (qt === "light" || qt === "dark") ? qt : (s.t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      var q = u.get("lang");
+      var l = (q === "es" || q === "en") ? q : (s.l || ((navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"));
+      d.setAttribute("data-theme", t);
+      d.setAttribute("lang", l);
+      d.classList.add("js");
+    })();
+  </script>
+
+</head>
+<body data-page="project">
+  <a class="skip-link" href="#main" data-t="ui.skip">Saltar al contenido</a>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html#home" aria-label="Alejandro Carballo">
+        <span class="logo-mark" aria-hidden="true">AC</span>
+        <span class="logo-text">Alejandro Carballo</span>
+      </a>
+      <nav class="nav-links" id="nav-links"><ul id="nav-list"></ul></nav>
+      <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="lang-toggle" type="button"><span data-lang="es">ES</span><span data-lang="en">EN</span></button>
+        <button class="icon-btn" id="theme-toggle" type="button">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cv" id="nav-cv" download></a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu"><ul id="mobile-list"></ul></div>
+  </header>
+
+  <main id="main"></main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <noscript>
+    <p class="noscript">Alejandro Carballo · Backend Developer (Java, Spring Boot, Kafka) ·
+      <a href="mailto:o.alejandro.carballo@gmail.com">o.alejandro.carballo@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/alejandro-carballo-cba">LinkedIn</a> ·
+      <a href="https://github.com/go-carballo">GitHub</a></p>
+  </noscript>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

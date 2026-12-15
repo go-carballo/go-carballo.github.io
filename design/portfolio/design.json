@@ -1,0 +1,27 @@
+{
+  "title": "Portfolio de Alejandro Carballo",
+  "brief": "Portfolio personal bilingüe (ES/EN) para Alejandro Carballo, desarrollador full-stack: proyectos reales de GitHub, tema claro/oscuro e idioma conmutables, inspirado en la estructura de paulareixach.github.io (hero, about, proyectos, skills, contacto).",
+  "artboards": [
+    {
+      "file": "01-editorial-indigo.html",
+      "title": "Editorial índigo",
+      "tradeoff": "Familiar y completo, casi calcado de la referencia; menos distintivo",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-terminal-mono.html",
+      "title": "Terminal monocromo",
+      "tradeoff": "Muy memorable para perfiles técnicos; más frío para quien no lee código",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-bento-grid.html",
+      "title": "Bento grid",
+      "tradeoff": "Moderno y escaneable; las tarjetas pueden apretar el contenido en pantallas chicas",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
