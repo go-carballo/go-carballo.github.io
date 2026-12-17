@@ -53,6 +53,14 @@
     "elasticsearch": "elasticsearch/elasticsearch-original", "git": "git/git-original", "ci/cd": "githubactions/githubactions-original",
     "node.js": "nodejs/nodejs-original", "angular": "angular/angular-original", "javascript": "javascript/javascript-original",
     "firebase": "firebase/firebase-original", "figma": "figma/figma-original",
+    "gradle": "gradle/gradle-original|mono", "sonarqube": "sonarqube/sonarqube-original",
+    "intellij": "intellij/intellij-original", "intellij idea": "intellij/intellij-original",
+    "spring data jpa": "spring/spring-original", "json": "json/json-original",
+  };
+  /* Marcas que no están en devicon 2.16 pero sí en simple-icons (glifo monocromo). */
+  var SIMPLE = "https://cdn.jsdelivr.net/npm/simple-icons@13/icons/";
+  var SIMPLE_LOGOS = {
+    "duckdb": "duckdb", "ducklake": "duckdb", "rxjava": "reactivex", "reactivex": "reactivex",
   };
   /* Tecnologías sin logo oficial en devicon: icono propio dibujado con el mismo trazo,
      dentro de una insignia de color, para que todas se vean igual de cuidadas. */
@@ -73,15 +81,24 @@
     "jcr": '<circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="12" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M12 7.2v9.1M12 11.5H6v4.8M12 11.5h6v4.8"/>',
     "servicenow": '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="m9.5 12 2 2 3.5-3.5"/>',
     "flow designer": '<rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="15" width="6" height="5" rx="1.5"/><path d="M6 9v3.5a2 2 0 0 0 2 2h7M12.5 12l2.5 2.5-2.5 2.5"/>',
+    "jawampa": '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M8 5h2.5a4 4 0 0 1 4 4v1M8 19h2.5a4 4 0 0 0 4-4v-1"/>',
+    "cryptosign": '<circle cx="8" cy="8" r="4"/><path d="m11 11 8 8M16.5 16.5l2-2M14 14l2-2"/>',
+    "jackson": '<path d="M9 4c-2 0-2 2-2 4s0 2-2 2 2 0 2 2 0 4 2 4M15 4c2 0 2 2 2 4s0 2 2 2-2 0-2 2 0 4-2 4"/><circle cx="12" cy="12" r="1.4"/>',
+    "json-ld": '<path d="M9 4c-2 0-2 2-2 4s0 2-2 2 2 0 2 2 0 4 2 4M15 4c2 0 2 2 2 4s0 2 2 2-2 0-2 2 0 4-2 4"/><circle cx="10.4" cy="10.4" r="1.3"/><circle cx="13.6" cy="13.6" r="1.3"/><path d="m11.3 11.3 1.4 1.4"/>',
+    "docker compose": '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    "checkstyle": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7.5 12 3 3 6-6"/>',
   };
   TECH_ICONS["servicenow (csa, itsm)"] = TECH_ICONS.servicenow;
   function logo(name) {
     var key = String(name).toLowerCase().replace(/\s+\d+$/, "");
     var v = LOGOS[key];
-    if (!v && TECH_ICONS[key]) return '<span class="logo-ph is-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + TECH_ICONS[key] + "</svg></span>";
-    if (!v) return '<span class="logo-ph" aria-hidden="true">' + esc(String(name).charAt(0)) + "</span>";
-    var parts = v.split("|");
-    return '<img class="logo' + (parts[1] ? " is-mono" : "") + '" src="' + DEVICON + parts[0] + '.svg" alt="" width="24" height="24" loading="lazy" />';
+    if (v) {
+      var parts = v.split("|");
+      return '<img class="logo' + (parts[1] ? " is-mono" : "") + '" src="' + DEVICON + parts[0] + '.svg" alt="" width="24" height="24" loading="lazy" />';
+    }
+    if (SIMPLE_LOGOS[key]) return '<img class="logo is-mono" src="' + SIMPLE + SIMPLE_LOGOS[key] + '.svg" alt="" width="24" height="24" loading="lazy" />';
+    if (TECH_ICONS[key]) return '<span class="logo-ph is-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + TECH_ICONS[key] + "</svg></span>";
+    return '<span class="logo-ph" aria-hidden="true">' + esc(String(name).charAt(0)) + "</span>";
   }
 
   /* ---------- iconos ---------- */
@@ -450,6 +467,83 @@
     });
   }
 
+  /* ---------- chat con IA ---------- */
+  var chat = { draft: "", question: "", answer: null, sources: [], pending: false, error: "" };
+
+  function chatText(key) { return tx(C.ui.chat[key]); }
+  function chatCostText() {
+    return chatText("cost") + ": US$ 0";
+  }
+  function chatThread() {
+    if (!chat.question) return "";
+    var body;
+    if (chat.pending) {
+      body = '<p class="chat-a is-pending">' + chatText("loading") + "</p>";
+    } else if (chat.error) {
+      body = '<p class="chat-a is-error">' + chatText(chat.error) + "</p>";
+    } else {
+      var names = C.ui.chat.sourceNames || {};
+      var sources = chat.sources.map(function (id) { return "<li>" + esc(t(names[id] || id)) + "</li>"; }).join("");
+      body = '<p class="chat-a">' + esc(chat.answer || "") + "</p>" +
+        '<div class="chat-meta">' +
+          (sources ? '<span class="chat-meta-label">' + chatText("sourcesLabel") + '</span><ul class="chat-src">' + sources + "</ul>" : "") +
+          '<span class="chat-cost">' + esc(chatCostText()) + "</span>" +
+        "</div>";
+    }
+    return '<div class="chat-turn"><p class="chat-q" aria-hidden="true">&gt; ' + esc(chat.question) + "</p>" + body + "</div>";
+  }
+  function renderChat() {
+    var el = $("chat");
+    if (!el) return;
+    var K = C.ui.chat;
+    var chips = (K.suggestions || []).map(function (q) {
+      return '<button class="chat-chip" type="button">' + tx(q) + "</button>";
+    }).join("");
+    el.innerHTML = '<div class="container">' + head("chat") +
+      '<div class="chat-wrap reveal">' +
+        '<form class="chat-form" id="chat-form">' +
+          '<span class="chat-prompt" aria-hidden="true">&gt;</span>' +
+          '<input class="chat-input" id="chat-input" type="text" maxlength="500" autocomplete="off" placeholder="' + tx(K.placeholder) + '" aria-label="' + tx(K.placeholder) + '" value="' + esc(chat.draft) + '" />' +
+          '<button class="chat-send" id="chat-send" type="submit" aria-label="' + tx(K.send) + '" title="' + tx(K.send) + '"' + (chat.pending ? " disabled" : "") + ">" + ICON.arrow + "</button>" +
+        "</form>" +
+        '<div class="chat-chips">' + chips + "</div>" +
+        '<div class="chat-thread" id="chat-thread" aria-live="polite">' + chatThread() + "</div>" +
+        '<p class="chat-note">' + tx(K.note) + "</p>" +
+      "</div></div>";
+
+    var form = $("chat-form"), input = $("chat-input");
+    input.addEventListener("input", function () { chat.draft = input.value; });
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); askChat(input.value); });
+    el.querySelectorAll(".chat-chip").forEach(function (b) {
+      b.addEventListener("click", function () { askChat(b.textContent); });
+    });
+    setupReveal();
+  }
+  function askChat(text) {
+    var question = String(text || "").trim().slice(0, 500);
+    if (!question || chat.pending) return;
+    chat.question = question; chat.draft = ""; chat.answer = null; chat.sources = []; chat.error = ""; chat.pending = true;
+    renderChat();
+    fetch(window.CHAT_API_URL || "/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question: question, lang: lang }),
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) { return { ok: r.ok, status: r.status, data: data }; });
+      })
+      .then(function (res) {
+        chat.pending = false;
+        if (!res.ok || typeof res.data.answer !== "string") {
+          chat.error = res.data.error === "not_configured" ? "notConfigured" : "error";
+        } else {
+          chat.answer = res.data.answer;
+          chat.sources = Array.isArray(res.data.sources) ? res.data.sources : [];
+        }
+        renderChat();
+      }, function () { chat.pending = false; chat.error = "error"; renderChat(); });
+  }
+
   /* ---------- footer ---------- */
   function renderFooter() {
     var p = C.profile, F = C.ui.footerCols, ids = NAV.slice(1);
@@ -714,7 +808,7 @@
       return;
     }
     renderHero(); renderAbout(); renderExperience(); renderProjects();
-    renderStack(); renderEducation(); renderContact(); renderFooter();
+    renderStack(); renderEducation(); renderContact(); renderChat(); renderFooter();
     applyMeta(); setupReveal(); setupTyped(); setupBelt(); setupGlow(); setupActiveNav();
   }
   if (PAGE === "project") {
