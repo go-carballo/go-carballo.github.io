@@ -39,7 +39,7 @@ const server = http.createServer((req, res) => {
       res.end("not found");
       return;
     }
-    res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" });
+    res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" });
     res.end(data);
   });
 });

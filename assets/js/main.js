@@ -128,6 +128,9 @@
     tick: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
     globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
     briefcase: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+    landing: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M6.5 6.5h.01"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+    gauge: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 18a9 9 0 1 1 15 0"/><path d="m12 18 4.5-5.5"/><circle cx="12" cy="18" r="1.1"/></svg>',
   };
 
   function tags(list) {
@@ -144,7 +147,7 @@
     return { href: href, other: !cv[lang] };
   }
 
-  var NAV = ["home", "about", "experience", "projects", "stack", "education", "contact"];
+  var NAV = ["home", "about", "experience", "projects", "stack", "education", "services", "contact"];
 
   /* ---------- navbar ---------- */
   function renderNav() {
@@ -429,34 +432,116 @@
     $("education").innerHTML = '<div class="container">' + head("education") + '<div class="edu-grid">' + edu.concat(certs).join("") + "</div></div>";
   }
 
-  /* ---------- contacto ---------- */
-  function renderContact() {
-    var p = C.profile, cv = cvLink();
-    var row = function (i, icon, label, href, ext) {
-      return '<li style="--i:' + i + '">' + (href ? '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" : "<span>") +
-        '<span class="cc-ic">' + icon + "</span><span>" + label + "</span>" + (ext ? '<span class="cc-go" aria-hidden="true">' + ICON.external + "</span>" : "") +
-        (href ? "</a>" : "</span>") + "</li>";
-    };
-    $("contact").innerHTML = '<div class="container"><div class="contact-wrap">' +
-      '<div class="contact-info reveal">' +
-        '<p class="kicker">' + tx(C.ui.sections.contact.kicker) + '</p><h2 id="contact-title">' + tx(C.ui.sections.contact.title) + "</h2>" +
-        '<p class="contact-text">' + tx(C.ui.contactText) + "</p>" +
-        '<div class="contact-ctas">' +
-          '<a class="btn btn-primary" href="mailto:' + esc(p.email) + '">' + ICON.mail + tx(C.ui.ctaEmail) + "</a>" +
-          (cv ? '<a class="btn btn-outline" href="' + esc(cv.href) + '" download>' + ICON.download + tx(C.ui.ctaCv) + "</a>" : "") +
-        "</div>" +
-      "</div>" +
-      '<div class="contact-card reveal" style="--d:2">' +
-        '<div class="cc-who"><img src="assets/img/profile.jpg" alt="" width="543" height="726" loading="lazy" /><div><p class="cc-name">' + esc(p.name) + '</p><p class="cc-role">' + tx(C.ui.cardRole) + "</p></div></div>" +
-        '<ul class="cc-rows">' +
-          '<li style="--i:0" class="cc-mail"><a href="mailto:' + esc(p.email) + '"><span class="cc-ic">' + ICON.mail + "</span><span>" + esc(p.email) + "</span></a>" +
-            '<button class="copy" id="copy-email" type="button" aria-label="' + tx(C.ui.copy) + '" title="' + tx(C.ui.copy) + '">' + ICON.copy + ICON.tick + "</button></li>" +
-          row(1, ICON.linkedin, "linkedin.com/in/alejandro-carballo-cba", p.linkedin, true) +
-          row(2, ICON.github, "github.com/go-carballo", p.github, true) +
-          row(3, ICON.pin, esc(p.location) + ", " + "Argentina") +
-        "</ul>" +
-      "</div>" +
+  /* ---------- servicios freelance ---------- */
+  function renderServices() {
+    var S = C.ui.services, sec = C.ui.sections.services;
+    var href = HOME + "#contact";
+    var items = ((C.services && C.services.items) || []).map(function (it, i) {
+      var icon = ICON[it.icon] || ICON.chat;
+      return '<article class="svc-card reveal" style="--d:' + i + '">' +
+        '<span class="svc-icon" aria-hidden="true">' + icon + "</span>" +
+        "<h3>" + tx(it.title) + "</h3></article>";
+    }).join("");
+    $("services").innerHTML = '<div class="container"><div class="svc-panel">' +
+      '<header class="svc-head reveal">' +
+        '<div><p class="kicker">' + tx(sec.kicker) + '</p><h2 id="services-title">' + tx(sec.title) + "</h2></div>" +
+        '<p class="svc-lede">' + tx(S.lede) + "</p>" +
+      "</header>" +
+      '<div class="svc-grid">' + items + "</div>" +
+      '<a class="btn btn-primary svc-cta reveal" style="--d:3" href="' + esc(href) + '">' + tx(S.cta) + ICON.arrow + "</a>" +
     "</div></div>";
+  }
+
+  /* ---------- contacto ---------- */
+  var contactOpen = false, contactOpener = null;
+
+  function applyContactState() {
+    var modal = $("contact");
+    if (!modal) return;
+    modal.hidden = !contactOpen;
+    root.classList.toggle("modal-open", contactOpen);
+  }
+
+  function openContact(opener) {
+    var modal = $("contact");
+    if (!modal) return;
+    if (opener) contactOpener = opener;
+    contactOpen = true;
+    applyContactState();
+    var closeBtn = $("contact-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeContact() {
+    if (!contactOpen) return;
+    contactOpen = false;
+    applyContactState();
+    if (contactOpener && document.contains(contactOpener)) contactOpener.focus();
+    contactOpener = null;
+  }
+
+  function setupContactModal() {
+    var modal = $("contact");
+    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) closeContact(); }); // clic en el fondo
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href$="#contact"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var m = $("contact");
+      if (!m) { window.location.href = "index.html#contact"; return; }
+      openContact(a);
+    });
+  }
+
+  function renderContact() {
+    var p = C.profile, K = C.ui.form, rows = C.ui.contactRows;
+    var channel = function (icon, label, value, href) {
+      return '<li><a class="contact-row" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+        '<span class="contact-ic" aria-hidden="true">' + icon + "</span>" +
+        '<span class="contact-row-text"><span class="contact-label">' + tx(label) + '</span><span class="contact-value">' + esc(value) + "</span></span>" +
+        '<span class="contact-go" aria-hidden="true">' + ICON.external + "</span></a></li>";
+    };
+    $("contact").innerHTML =
+      '<div class="contact-dialog" role="document">' +
+        '<button class="contact-close" id="contact-close" type="button" aria-label="' + tx(C.ui.close) + '" title="' + tx(C.ui.close) + '">' + ICON.close + "</button>" +
+        '<div class="contact-dialog-scroll">' +
+          '<div class="container">' +
+            '<header class="contact-head reveal">' +
+              '<div><p class="kicker">' + tx(C.ui.sections.contact.kicker) + '</p><h2 id="contact-title">' + tx(C.ui.sections.contact.title) + "</h2></div>" +
+              '<p class="contact-lede">' + tx(C.ui.contactText) + "</p>" +
+            "</header>" +
+            '<div class="contact-grid">' +
+              '<div class="contact-panel reveal" style="--d:1">' +
+                '<ul class="contact-list">' +
+                  channel(ICON.linkedin, rows.linkedin, "linkedin.com/in/alejandro-carballo-cba", p.linkedin) +
+                  channel(ICON.github, rows.github, "github.com/go-carballo", p.github) +
+                  '<li><button class="contact-row contact-copy" id="copy-email" type="button" aria-label="' + tx(C.ui.copy) + ": " + esc(p.email) + '" title="' + tx(C.ui.copy) + '">' +
+                    '<span class="contact-ic" aria-hidden="true">' + ICON.mail + "</span>" +
+                    '<span class="contact-row-text"><span class="contact-label">' + tx(rows.email) + '</span><span class="contact-value">' + tx(C.ui.copy) + "</span></span>" +
+                    '<span class="contact-go" aria-hidden="true">' + ICON.copy + ICON.tick + "</span>" +
+                  "</button></li>" +
+                "</ul>" +
+              "</div>" +
+              '<div class="contact-panel reveal" style="--d:2">' +
+                '<form class="contact-form" id="contact-form" novalidate>' +
+                  '<div class="contact-fields">' +
+                    '<div class="contact-field"><label for="contact-name">' + tx(K.name) + '</label><input id="contact-name" name="name" type="text" autocomplete="name" /></div>' +
+                    '<div class="contact-field"><label for="contact-email">' + tx(K.email) + '</label><input id="contact-email" name="email" type="email" autocomplete="email" /></div>' +
+                  "</div>" +
+                  '<div class="contact-field"><label for="contact-message">' + tx(K.message) + '</label><textarea id="contact-message" name="message" rows="6"></textarea></div>' +
+                  '<p class="contact-error" id="contact-error" aria-live="polite"></p>' +
+                  '<div class="contact-form-foot">' +
+                    '<p class="contact-note">' + tx(K.note) + "</p>" +
+                    '<button class="btn btn-primary contact-send" type="submit">' + tx(K.send) + ICON.arrow + "</button>" +
+                  "</div>" +
+                "</form>" +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+
+    $("contact-close").addEventListener("click", closeContact);
 
     $("copy-email").addEventListener("click", function () {
       var b = this;
@@ -464,6 +549,21 @@
         b.classList.add("is-done"); b.title = t(C.ui.copied);
         setTimeout(function () { b.classList.remove("is-done"); b.title = t(C.ui.copy); }, 1600);
       }, function () {});
+    });
+
+    var form = $("contact-form"), err = $("contact-error");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = $("contact-name").value.trim();
+      var email = $("contact-email").value.trim();
+      var message = $("contact-message").value.trim();
+      if (!name || !message) {
+        err.textContent = t(K.required);
+        return;
+      }
+      err.textContent = "";
+      var body = message + "\n\n" + name + (email ? " <" + email + ">" : "");
+      window.location.href = "mailto:" + p.email + "?subject=" + encodeURIComponent(t(K.subject)) + "&body=" + encodeURIComponent(body);
     });
   }
 
@@ -795,7 +895,7 @@
   function setMenu(open) { nav.classList.toggle("menu-open", open); menuBtn.setAttribute("aria-expanded", String(open)); }
   menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("menu-open")); });
   $("mobile-menu").addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMenu(false); closeContact(); } });
   function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 10); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -808,12 +908,15 @@
       return;
     }
     renderHero(); renderAbout(); renderExperience(); renderProjects();
-    renderStack(); renderEducation(); renderContact(); renderChat(); renderFooter();
+    renderStack(); renderEducation(); renderServices(); renderContact(); renderChat(); renderFooter();
+    applyContactState();
     applyMeta(); setupReveal(); setupTyped(); setupBelt(); setupGlow(); setupActiveNav();
   }
   if (PAGE === "project") {
     current = findProject();
     if (!current) { location.replace("index.html#projects"); return; }
   }
+  setupContactModal();
   renderAll();
+  if (location.hash === "#contact") openContact(null);
 })();

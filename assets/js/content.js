@@ -556,6 +556,31 @@ window.CONTENT = {
     }
   ],
   "certifications": [],
+  "services": {
+    "items": [
+      {
+        "icon": "landing",
+        "title": {
+          "es": "Landings y sitios institucionales",
+          "en": "Landing pages & corporate sites"
+        }
+      },
+      {
+        "icon": "phone",
+        "title": {
+          "es": "Apps para web y celular con Flutter",
+          "en": "Web and mobile apps with Flutter"
+        }
+      },
+      {
+        "icon": "gauge",
+        "title": {
+          "es": "Optimización de performance y SEO",
+          "en": "Performance & SEO optimisation"
+        }
+      }
+    ]
+  },
   "projectImages": "assets/img/projects/",
   "projects": [
     {
@@ -943,6 +968,10 @@ window.CONTENT = {
         "es": "Formación",
         "en": "Education"
       },
+      "services": {
+        "es": "Servicios",
+        "en": "Services"
+      },
       "contact": {
         "es": "Contacto",
         "en": "Contact"
@@ -999,14 +1028,24 @@ window.CONTENT = {
           "en": "Studies & certifications"
         }
       },
-      "contact": {
+      "services": {
         "kicker": {
-          "es": "Contacto",
-          "en": "Contact"
+          "es": "Para clientes",
+          "en": "For clients"
         },
         "title": {
-          "es": "Hablemos",
-          "en": "Let's talk"
+          "es": "Servicios freelance",
+          "en": "Freelance services"
+        }
+      },
+      "contact": {
+        "kicker": {
+          "es": "Escribime",
+          "en": "Write to me"
+        },
+        "title": {
+          "es": "Contacto",
+          "en": "Contact"
         }
       },
       "chat": {
@@ -1108,20 +1147,20 @@ window.CONTENT = {
     },
     "form": {
       "name": {
-        "es": "Tu nombre",
-        "en": "Your name"
+        "es": "Nombre",
+        "en": "Name"
       },
       "email": {
-        "es": "Tu email",
-        "en": "Your email"
+        "es": "Email",
+        "en": "Email"
       },
       "message": {
         "es": "Mensaje",
         "en": "Message"
       },
       "send": {
-        "es": "Enviar mensaje",
-        "en": "Send message"
+        "es": "Enviar",
+        "en": "Send"
       },
       "note": {
         "es": "Se abrirá tu aplicación de correo con el mensaje preparado.",
@@ -1397,14 +1436,33 @@ window.CONTENT = {
       }
     },
     "contactText": {
-      "es": "Estoy abierto a nuevas oportunidades como desarrollador backend, en remoto o híbrido desde Córdoba, Argentina. La forma más rápida de contactarme es por email o LinkedIn.",
-      "en": "I'm open to new opportunities as a backend developer, remote or hybrid from Córdoba, Argentina. The quickest way to reach me is by email or LinkedIn."
+      "es": "Escribime por el formulario o por cualquiera de estos canales.",
+      "en": "Write to me through the form or any of these channels."
     },
-    "ctaEmail": {
-      "es": "Enviar un email",
-      "en": "Send an email"
+    "contactRows": {
+      "linkedin": {
+        "es": "LinkedIn",
+        "en": "LinkedIn"
+      },
+      "github": {
+        "es": "GitHub",
+        "en": "GitHub"
+      },
+      "email": {
+        "es": "Email",
+        "en": "Email"
+      }
     },
-    "cardRole": "Backend Developer · Java & Go",
+    "services": {
+      "lede": {
+        "es": "¿Necesitás una landing, una web institucional o una app? Diseño y desarrollo sitios rápidos, accesibles y bien posicionados.",
+        "en": "Need a landing page, a corporate website or an app? I design and build fast, accessible, well-positioned sites."
+      },
+      "cta": {
+        "es": "Pedir presupuesto",
+        "en": "Request a quote"
+      }
+    },
     "flowTitle": {
       "es": "Cómo trabajo",
       "en": "How I build"
@@ -1424,6 +1482,10 @@ window.CONTENT = {
     "copied": {
       "es": "Copiado",
       "en": "Copied"
+    },
+    "close": {
+      "es": "Cerrar",
+      "en": "Close"
     },
     "cvOther": {
       "es": "(en inglés)",
