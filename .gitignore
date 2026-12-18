@@ -1,0 +1,7 @@
+# Config local del CLI de Vercel
+.vercel/
+
+# Dependencias y variables de entorno locales
+node_modules/
+.env
+.env.local
